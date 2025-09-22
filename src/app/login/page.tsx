@@ -1,11 +1,13 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const router = useRouter();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -23,17 +25,20 @@ export default function LoginPage() {
         return;
       }
 
-      setMessage("Connexion réussie");
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      setMessage("Vous avez réussi à vous connecter");
       setTimeout(() => {
         router.push("/chat");
-      }, 3000);
+      }, 1000);
     } catch (error) {
       setMessage("Erreur serveur");
     }
 
     setEmail("");
     setPassword("");
-  };;
+  };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-violet-200">
